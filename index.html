@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <!-- SEO & Open Graph -->
+  <title>Hearth & Crust · Artisan Bakery</title>
+  <meta name="description" content="Handcrafted sourdough, viennoiserie & pastries. Order via WhatsApp — fresh from the hearth.">
+  <meta name="keywords" content="bakery, artisan bread, croissant, sourdough, pastries, organic, hearth, crust">
+  <meta property="og:title" content="Hearth & Crust Bakery">
+  <meta property="og:description" content="Warm, earthy, and crafted with patience. Order now on WhatsApp.">
+  <meta property="og:image" content="https://images.pexels.com/photos/209206/pexels-photo-209206.jpeg?w=1200&auto=format">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#a65d3d">
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="preload">
+  <!-- 🌾 PRELOADER — enhanced bakery warmth -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__inner">
+      <div class="preloader__icon">
+        <i class="fas fa-wheat-awn"></i>
+      </div>
+      <div class="preloader__text">
+        <span>r</span><span>i</span><span>s</span><span>i</span><span>n</span><span>g</span>
+      </div>
+      <div class="preloader__crumb"></div>
+      <div class="preloader__steam"></div>
+    </div>
+  </div>
+
+  <!-- 🌟 UNIQUE BURGER MENU -->
+  <div class="menu-overlay" id="menuOverlay">
+    <div class="menu-overlay__bg"></div>
+    <div class="menu-overlay__inner">
+      <nav class="overlay-nav">
+        <a href="#home" class="overlay-link" data-link>Home</a>
+        <a href="#story" class="overlay-link" data-link>Our Story</a>
+        <a href="#menu" class="overlay-link" data-link>Menu</a>
+        <a href="#testimonials" class="overlay-link" data-link>Love Notes</a>
+        <a href="#visit" class="overlay-link" data-link>Visit</a>
+      </nav>
+      <div class="overlay-footer">
+        <p>open daily · 7am – 7pm</p>
+        <div class="overlay-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+    <!-- STICKY HEADER -->
+    <header class="header" id="header">
+      <div class="header__container">
+        <a href="#home" class="logo" aria-label="Hearth & Crust">
+          <span class="logo__mark">⏤ Hearth</span>
+          <span class="logo__amp">&</span>
+          <span class="logo__crust">Crust</span>
+        </a>
+        
+        <div class="header__actions">
+          <button class="cart-btn" id="cartToggle" aria-label="cart">
+            <i class="fas fa-basket-shopping"></i>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+          
+          <button class="burger" id="burger" aria-label="menu">
+            <span class="burger__line burger__line--top"></span>
+            <span class="burger__line burger__line--mid"></span>
+            <span class="burger__line burger__line--bot"></span>
+            <span class="burger__dot"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 🥖 HERO · full screen parallax -->
+    <section class="hero" id="home">
+      <div class="hero__parallax" id="heroParallax">
+        <div class="hero__image" style="background-image: url('https://images.pexels.com/photos/209206/pexels-photo-209206.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div>
+      </div>
+      <div class="hero__overlay"></div>
+      <div class="hero__floating-elements">
+        <div class="floating-bread floating-bread--1"><i class="fas fa-bread-slice"></i></div>
+        <div class="floating-bread floating-bread--2"><i class="fas fa-wheat-awn"></i></div>
+        <div class="floating-bread floating-bread--3"><i class="fas fa-croissant"></i></div>
+      </div>
+      <div class="hero__content">
+        <div class="hero__tag">
+          <span class="hero__tag-line"></span>
+          <span class="hero__tag-text">artisan sourdough · viennoiserie</span>
+          <span class="hero__tag-line"></span>
+        </div>
+        <h1 class="hero__title">
+          <span class="line1">baked with</span>
+          <span class="line2">patience &</span>
+          <span class="line3">wild yeast</span>
+        </h1>
+        <p class="hero__desc">Hand-shaped, stone‑baked. From our century-old hearth to your home.</p>
+        <div class="hero__cta">
+          <a href="#menu" class="btn btn--primary">explore our menu <i class="fas fa-arrow-right"></i></a>
+          <button class="btn btn--outline" id="heroWaBtn"><i class="fab fa-whatsapp"></i> order now</button>
+        </div>
+      </div>
+      <div class="hero__stats">
+        <div class="hero-stat"><span class="hero-stat__num">12+</span><span>years of craft</span></div>
+        <div class="hero-stat"><span class="hero-stat__num">100%</span><span>organic grains</span></div>
+        <div class="hero-stat"><span class="hero-stat__num">24h</span><span>fermentation</span></div>
+      </div>
+      <div class="hero__scroll-indicator">
+        <span>scroll to discover</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- 🌿 STORY SECTION -->
+    <section class="story" id="story">
+      <div class="story__curve"></div>
+      <div class="story__inner">
+        <div class="story__visual">
+          <div class="story__img-wrapper story__img-wrapper--main">
+            <img src="https://images.pexels.com/photos/3850984/pexels-photo-3850984.jpeg?auto=compress&cs=tinysrgb&w=800" alt="artisan baker kneading dough" loading="lazy" onerror="this.src='https://images.pexels.com/photos/209206/pexels-photo-209206.jpeg?auto=compress&cs=tinysrgb&w=800'">
+          </div>
+          <div class="story__img-wrapper story__img-wrapper--secondary">
+            <img src="https://images.pexels.com/photos/1775043/pexels-photo-1775043.jpeg?auto=compress&cs=tinysrgb&w=400" alt="fresh baked bread" loading="lazy" onerror="this.src='https://images.pexels.com/photos/209206/pexels-photo-209206.jpeg?auto=compress&cs=tinysrgb&w=400'">
+          </div>
+          <div class="story__badge">
+            <i class="fas fa-leaf"></i>
+            <span>heritage grains</span>
+          </div>
+        </div>
+        <div class="story__text">
+          <h2 class="section-title">our bread<br>has a story</h2>
+          <p class="story__desc">Every morning before sunrise, our bakers feed the levain — a living culture we've nurtured for over a decade. We stone-grind heritage grains, use only organic flour, and let time do the work. No commercial yeast. No shortcuts. Just the slow magic of fermentation.</p>
+          <div class="story__features">
+            <div class="feature">
+              <i class="fas fa-clock"></i>
+              <div><strong>24-hour cold proof</strong><br>develops depth of flavor</div>
+            </div>
+            <div class="feature">
+              <i class="fas fa-fire"></i>
+              <div><strong>Stone hearth oven</strong><br>perfect crust & crumb</div>
+            </div>
+            <div class="feature">
+              <i class="fas fa-hand-holding-heart"></i>
+              <div><strong>Hand-shaped daily</strong><br>no machines, just care</div>
+            </div>
+          </div>
+          <a href="#menu" class="btn btn--secondary">see what's baking <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🥐 MENU SECTION -->
+    <section class="menu-section" id="menu">
+      <div class="menu-section__header">
+        <h2 class="section-title">from the hearth</h2>
+        <p class="section-subtitle">handcrafted daily · limited batches · first come, first served</p>
+      </div>
+      
+      <div class="menu-categories">
+        <button class="category-btn active" data-category="all">All</button>
+        <button class="category-btn" data-category="bread">Breads</button>
+        <button class="category-btn" data-category="pastry">Pastries</button>
+        <button class="category-btn" data-category="sweet">Sweet</button>
+      </div>
+      
+      <div class="menu-grid" id="menuGrid">
+        <!-- items injected via JS -->
+      </div>
+      
+      <div class="menu-note">
+        <i class="fas fa-info-circle"></i>
+        <span>All items baked fresh daily. Pre-order via WhatsApp for guaranteed availability.</span>
+      </div>
+    </section>
+
+    <!-- 📸 GALLERY -->
+    <section class="gallery">
+      <div class="gallery__header">
+        <h2 class="section-title">from our kitchen</h2>
+        <p class="section-subtitle">@hearthandcrust · follow the aroma</p>
+      </div>
+      <div class="gallery__grid">
+        <div class="gallery__item gallery__item--large">
+          <img src="https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg?auto=compress&cs=tinysrgb&w=600" alt="croissant stack" loading="lazy" onerror="this.src='https://images.pexels.com/photos/209206/pexels-photo-209206.jpeg?auto=compress&cs=tinysrgb&w=600'">
+          <div class="gallery__overlay"><i class="fab fa-instagram"></i></div>
+        </div>
+        <div class="gallery__item">
+          <img src="https://images.pexels.com/photos/209206/pexels-photo-209206.jpeg?auto=compress&cs=tinysrgb&w=400" alt="bread scoring" loading="lazy">
+        </div>
+        <div class="gallery__item">
+          <img src="https://images.pexels.com/photos/1775043/pexels-photo-1775043.jpeg?auto=compress&cs=tinysrgb&w=400" alt="fresh bread" loading="lazy" onerror="this.src='https://images.pexels.com/photos/209206/pexels-photo-209206.jpeg?auto=compress&cs=tinysrgb&w=400'">
+        </div>
+        <div class="gallery__item">
+          <img src="https://images.pexels.com/photos/3850984/pexels-photo-3850984.jpeg?auto=compress&cs=tinysrgb&w=400" alt="baker hands" loading="lazy" onerror="this.src='https://images.pexels.com/photos/209206/pexels-photo-209206.jpeg?auto=compress&cs=tinysrgb&w=400'">
+        </div>
+        <div class="gallery__item">
+          <img src="https://images.pexels.com/photos/209196/pexels-photo-209196.jpeg?auto=compress&cs=tinysrgb&w=400" alt="cinnamon rolls" loading="lazy" onerror="this.src='https://images.pexels.com/photos/209206/pexels-photo-209206.jpeg?auto=compress&cs=tinysrgb&w=400'">
+        </div>
+      </div>
+    </section>
+
+    <!-- 💬 TESTIMONIALS -->
+    <section class="testimonials" id="testimonials">
+      <div class="testimonials__bg"></div>
+      <div class="testimonials__inner">
+        <h2 class="section-title section-title--light">love notes</h2>
+        <div class="testimonials__grid">
+          <div class="testimonial-card">
+            <div class="testimonial__stars">★★★★★</div>
+            <p class="testimonial__text">"The sourdough is life-changing. Perfect crust, airy crumb — I've tried bakeries across Europe and this rivals the best."</p>
+            <div class="testimonial__author">
+              <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop" alt="Sarah" onerror="this.src='https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop'">
+              <div><strong>Sarah Chen</strong><br>neighborhood regular</div>
+            </div>
+          </div>
+          <div class="testimonial-card testimonial-card--featured">
+            <div class="testimonial__stars">★★★★★</div>
+            <p class="testimonial__text">"Their almond croissant is absurdly good. Flaky, buttery, and the frangipane is perfection. I dream about it."</p>
+            <div class="testimonial__author">
+              <img src="https://images.pexels.com/photos/697509/pexels-photo-697509.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop" alt="Marcus" onerror="this.src='https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop'">
+              <div><strong>Marcus Rivera</strong><br>pastry enthusiast</div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial__stars">★★★★★</div>
+            <p class="testimonial__text">"The team is as warm as the bread. They remember my order and always have a smile. This is community."</p>
+            <div class="testimonial__author">
+              <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop" alt="Elena">
+              <div><strong>Elena Vasquez</strong><br>loyal since day one</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 📍 VISIT SECTION -->
+    <section class="visit" id="visit">
+      <div class="visit__inner">
+        <div class="visit__info">
+          <h2 class="section-title">visit the<br>bakery</h2>
+          <div class="visit__details">
+            <div class="visit__detail">
+              <i class="fas fa-map-pin"></i>
+              <div><strong>221B Baker's Street</strong><br>Artisan District · open daily 7a–7p</div>
+            </div>
+            <div class="visit__detail">
+              <i class="fab fa-whatsapp"></i>
+              <div><strong>Order ahead</strong><br>+1 (555) 274‑CRUST<br><span class="visit__note">skip the line, we'll have it ready</span></div>
+            </div>
+          </div>
+          <button class="btn btn--primary btn--large" id="visitWaBtn">
+            <i class="fab fa-whatsapp"></i> message us on whatsapp
+          </button>
+        </div>
+        <div class="visit__map">
+          <div class="visit__img">
+            <img src="https://images.pexels.com/photos/205961/pexels-photo-205961.jpeg?auto=compress&cs=tinysrgb&w=800" alt="bakery storefront" loading="lazy" onerror="this.src='https://images.pexels.com/photos/209206/pexels-photo-209206.jpeg?auto=compress&cs=tinysrgb&w=800'">
+          </div>
+          <div class="visit__hours-card">
+            <h4>hours</h4>
+            <ul>
+              <li><span>Monday</span><span>closed</span></li>
+              <li><span>Tue–Fri</span><span>7a–7p</span></li>
+              <li><span>Saturday</span><span>8a–6p</span></li>
+              <li><span>Sunday</span><span>8a–4p</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🌾 FOOTER — completely redesigned -->
+    <footer class="footer">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="#home" class="footer-logo">
+            <span>Hearth</span>
+            <span class="footer-logo__amp">&</span>
+            <span>Crust</span>
+          </a>
+          <p class="footer-tagline">kneaded with intention, baked with fire.</p>
+        </div>
+        
+        <div class="footer__nav">
+          <div class="footer__nav-column">
+            <h4>explore</h4>
+            <a href="#story">Our Story</a>
+            <a href="#menu">Menu</a>
+            <a href="#testimonials">Reviews</a>
+            <a href="#visit">Location</a>
+          </div>
+          <div class="footer__nav-column">
+            <h4>connect</h4>
+            <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+            <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+            <a href="#" id="footerWaLink"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          </div>
+          <div class="footer__nav-column">
+            <h4>hours</h4>
+            <p>Tue–Fri 7a–7p</p>
+            <p>Sat 8a–6p</p>
+            <p>Sun 8a–4p</p>
+            <p>Mon closed</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer__middle">
+        <div class="footer__newsletter">
+          <p><i class="fas fa-envelope"></i> no emails, just whatsapp — message us anytime</p>
+        </div>
+        <div class="footer__wa-cta">
+          <span class="wa-badge"><i class="fab fa-whatsapp"></i> +1 (555) 274‑2787</span>
+        </div>
+      </div>
+      
+      <div class="footer__bottom">
+        <p>© 2026 Hearth & Crust Artisan Bakery. All rights reserved.</p>
+        <div class="footer__crafted">
+          <span class="crafted-line"></span>
+          <p class="crafted-text">
+            <i class="fas fa-code"></i> 
+            <span class="crafted-by">handcrafted with</span> 
+            <i class="fas fa-heart crafted-heart"></i> 
+            <span class="crafted-by">and sourdough starter by</span>
+            <a href="https://dw33py.netlify.app" target="_blank" class="crafted-link">
+              Dw33pY <i class="fas fa-external-link-alt"></i>
+            </a>
+          </p>
+          <span class="crafted-line"></span>
+        </div>
+        
+      </div>
+      
+      <div class="footer__pattern"></div>
+    </footer>
+  </main>
+
+  <!-- 🛒 CART SIDEBAR -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart__backdrop"></div>
+    <div class="cart__panel">
+      <div class="cart__header">
+        <h3>your basket <i class="fas fa-basket-shopping"></i></h3>
+        <button class="cart__close" id="cartClose"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="cart__items" id="cartItems">
+        <p class="cart-empty">your basket is empty · add some warmth</p>
+      </div>
+      <div class="cart__footer">
+        <div class="cart__total">
+          <span>total</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+        <button class="btn btn--wa btn--full" id="whatsappOrderBtn">
+          <i class="fab fa-whatsapp"></i> order via whatsapp
+        </button>
+        <p class="cart__note">we'll confirm within minutes</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING WHATSAPP + BACK TO TOP -->
+  <a href="#" class="float-wa" id="floatWa" aria-label="WhatsApp order">
+    <i class="fab fa-whatsapp"></i>
+    <span class="float-wa__pulse"></span>
+  </a>
+  <button class="back-to-top" id="backToTop" aria-label="back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
